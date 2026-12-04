@@ -1,0 +1,56 @@
+[
+  {
+    "name": "get_current_weather",
+    "description": "Get current weather for a location.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "A city name, e.g. \"Chicago\" or \"Austin, TX\"."
+        }
+      },
+      "required": ["location"]
+    }
+  },
+  {
+    "name": "get_forecast",
+    "description": "Get a multi-day weather forecast for a location.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "A city name, e.g. \"Chicago\"."
+        },
+        "days": {
+          "default": 3,
+          "type": "integer",
+          "description": "Number of days to forecast, 1-7 (default 3)."
+        }
+      },
+      "required": ["location"]
+    }
+  },
+  {
+    "name": "predict_umbrella_needed",
+    "description": "Predict whether an umbrella is needed at a location on a given date.\n\nFetches the 7-day forecast, finds the requested date, then applies a\nrule: umbrella recommended if precipitation probability > 40%.\nThis is the derived-judgment tool -- note it returns *why*, not just yes/no.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "type": "string",
+          "description": "A city name, e.g. \"Chicago\"."
+        },
+        "date": {
+          "type": "string",
+          "description": "Date to predict, in YYYY-MM-DD format."
+        }
+      },
+      "required": ["location", "date"]
+    }
+  }
+]

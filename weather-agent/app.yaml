@@ -1,0 +1,9 @@
+# smoke.py runs the app-SP health checks (MCP + LLM), then execs Streamlit.
+# Streamlit needs no port flags: the runtime injects STREAMLIT_SERVER_PORT
+# (from DATABRICKS_APP_PORT) and STREAMLIT_SERVER_ADDRESS=0.0.0.0 automatically.
+command:
+- python
+- smoke.py
+env:
+- name: MCP_SERVER_URL
+  value: https://mcp-weather-7474649633244222.aws.databricksapps.com/mcp

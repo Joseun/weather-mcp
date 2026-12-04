@@ -1,0 +1,5 @@
+# Tells Databricks Apps how to start the server (instead of the default
+# `python <first .py file>`). Must stay in the project root.
+command:
+- python
+- app.py
